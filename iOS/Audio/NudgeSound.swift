@@ -21,6 +21,8 @@ final class NudgeSoundPlayer {
     static let shared = NudgeSoundPlayer()
     private let speech = AVSpeechSynthesizer()
     private var player: AVAudioPlayer?
+    /// Speelt het geluid nu echt (voor het logboek)?
+    var isPlaying: Bool { (player?.isPlaying ?? false) || speech.isSpeaking }
 
     func speak(_ text: String, volume: Float) {
         let u = AVSpeechUtterance(string: text)

@@ -626,8 +626,20 @@ final class SessionManager: ObservableObject {
         // Luider worden zolang je blijft snurken (ook als het geluid zelf de snurkperiode even onderbreekt).
         if now.timeIntervalSince(lastNudge) > settings.nudgeCooldownMinutes * 60 + 180 { episodeNudges = 0 }
         if soundOn {
+            let before = detector.lastDecibel
             let r = NudgeSoundPlayer.shared.play(level: episodeNudges)
             DiagLog.shared.log("tikje", "geluid (niveau \(episodeNudges + 1)): \(r)")
+            // Controle: hoort de microfoon onze piep echt? (iOS kan "gelukt" melden zonder geluid.)
+            Task { @MainActor [weak self] in
+                var peak = 0.0, playing = false
+                for _ in 0..<10 {
+                    try? await Task.sleep(for: .milliseconds(150))
+                    guard let self else { return }
+                    peak = max(peak, self.detector.lastDecibel)
+                    playing = playing || NudgeSoundPlayer.shared.isPlaying
+                }
+                DiagLog.shared.log("tikje", "controle: speelt \(playing ? "ja" : "NEE") · microfoon \(Int(before)) → \(Int(peak)) dB\(peak - before < 6 ? " ⚠︎ piep NIET gehoord" : " ✓")")
+            }
             if !r.hasPrefix("FOUT") { episodeNudged = true }     // telt mee als "gewekt" in het rapport
         }
         episodeNudges += 1

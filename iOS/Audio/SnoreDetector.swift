@@ -30,7 +30,7 @@ final class SnoreDetector: NSObject {
     private let engine = AVAudioEngine()
     private var analyzer: SNAudioStreamAnalyzer?
     private let analysisQueue = DispatchQueue(label: "be.snoredle.analysis")
-    private var lastDecibel: Double = 0
+    private(set) var lastDecibel: Double = 0
     private(set) var format: AVAudioFormat?
 
     /// Labels die op Apple's classifier lijken op ronken maar het niet zijn.
