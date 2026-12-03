@@ -70,7 +70,7 @@ struct CoachView: View {
                     Image(systemName: "figure.mind.and.body").font(.title2).foregroundStyle(Theme.accent)
                     VStack(alignment: .leading) {
                         Text("14 dagen zijslaper").font(.headline)
-                        Text("Je watch geeft een tikje als je op je rug snurkt. Week 1: minder dan 30% op je rug. Week 2: minder dan 15%.")
+                        Text("Je watch geeft een tikje als je snurkt. Week 1: minder dan 30% op je rug. Week 2: minder dan 15%.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -78,7 +78,6 @@ struct CoachView: View {
                     Button {
                         coachStart = Date().timeIntervalSince1970
                         settings.nudgeEnabled = true
-                        settings.nudgeOnlyOnBack = true
                     } label: {
                         Text("Start het programma").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.night)
                             .frame(maxWidth: .infinity).frame(height: 44).background(Theme.accent, in: Capsule())
